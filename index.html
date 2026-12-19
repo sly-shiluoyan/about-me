@@ -1,323 +1,403 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>史珞延 · 又菜又爱玩</title>
-  <meta name="description" content="一个又菜又爱玩的人类新届见习生，对 AI 和电子信息感兴趣，喜欢蛋仔派对。" />
-  <style>
-    :root {
-      --bg: #060913;
-      --text: #eef2fb;
-      --muted: #8b96b0;
-      --line: rgba(255, 255, 255, 0.09);
-      --cyan: #67e8f9;
-      --violet: #a78bfa;
-      --pink: #f472b6;
-      --amber: #fbbf24;
-      --card: rgba(255, 255, 255, 0.035);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: rgba(167, 139, 250, 0.4); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>史珞延 · 又菜又爱玩</title>
+<meta name="description" content="一个又菜又爱玩的人类新届见习生，对 AI 和电子信息感兴趣，喜欢蛋仔派对。" />
+<meta name="theme-color" content="#f4f1ea" />
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-2:#ece8de;
+    --ink:#16161a;
+    --ink-2:#4a4a52;
+    --ink-3:#8a8a92;
+    --line:rgba(22,22,26,.16);
+    --line-2:rgba(22,22,26,.30);
+    --red:#c8402a;
+    --pad:clamp(20px,5vw,64px);
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--ink);color:var(--paper)}
 
-    /* ---------- 背景：网格 + 漂浮光斑 + 噪点 ---------- */
-    .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
-    .bg::before {
-      content: "";
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
-    }
-    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
-    .orb-1 { width: 480px; height: 480px; background: #164e63; top: -160px; left: -120px; animation: drift 22s ease-in-out infinite alternate; }
-    .orb-2 { width: 420px; height: 420px; background: #4c1d95; top: -100px; right: -140px; animation: drift 26s ease-in-out infinite alternate-reverse; }
-    .orb-3 { width: 500px; height: 500px; background: #701a45; bottom: -260px; left: 30%; opacity: 0.35; animation: drift 30s ease-in-out infinite alternate; }
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(60px, 50px) scale(1.15); }
-    }
-    /* 鼠标跟随光晕 */
-    #glow {
-      position: fixed; z-index: -1; pointer-events: none;
-      width: 520px; height: 520px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(103, 232, 249, 0.07), transparent 65%);
-      transform: translate(-50%, -50%);
-      left: 50%; top: 30%;
-      transition: opacity 0.4s;
-    }
+  /* 纸面：极淡的横纹 + 暗角，像一张旧稿纸 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(22,22,26,.022) 0 1px, transparent 1px 4px);
+    mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 80% at 50% 0%, transparent 55%, rgba(22,22,26,.07) 100%);
+  }
 
-    /* ---------- 布局 ---------- */
-    .wrap { max-width: 720px; margin: 0 auto; padding: 56px 20px 40px; position: relative; }
+  .sheet{
+    position:relative;z-index:1;
+    max-width:900px;margin:0 auto;
+    padding:var(--pad) var(--pad) 56px;
+  }
 
-    /* 入场动画 */
-    .reveal { opacity: 0; transform: translateY(26px); animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; }
-    .d3 { animation-delay: 0.31s; } .d4 { animation-delay: 0.44s; }
-    .d5 { animation-delay: 0.57s; } .d6 { animation-delay: 0.7s; }
-    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  /* 印刷裁切线 */
+  .crop{position:absolute;width:14px;height:14px;pointer-events:none;opacity:.55}
+  .crop::before,.crop::after{content:"";position:absolute;background:var(--ink)}
+  .crop::before{left:0;top:0;width:14px;height:1px}
+  .crop::after{left:0;top:0;width:1px;height:14px}
+  .crop.tl{left:14px;top:14px}
+  .crop.tr{right:14px;top:14px;transform:scaleX(-1)}
+  .crop.bl{left:14px;bottom:14px;transform:scaleY(-1)}
+  .crop.br{right:14px;bottom:14px;transform:scale(-1,-1)}
 
-    /* ---------- Hero ---------- */
-    .hero { text-align: center; padding: 30px 0 46px; position: relative; }
-    .avatar {
-      width: 92px; height: 92px; margin: 0 auto 22px;
-      border-radius: 30px;
-      display: grid; place-items: center;
-      font-size: 40px; font-weight: 800; color: #fff;
-      background: linear-gradient(135deg, #0ea5e9, #8b5cf6 55%, #ec4899);
-      box-shadow: 0 12px 40px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
-      transform: rotate(-6deg);
-      position: relative;
-    }
-    .avatar::after {
-      content: "🥚";
-      position: absolute; right: -12px; bottom: -10px;
-      font-size: 30px;
-      transform: rotate(12deg);
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; letter-spacing: 3px; font-weight: 600;
-      color: var(--cyan);
-      border: 1px solid rgba(103, 232, 249, 0.25);
-      background: rgba(103, 232, 249, 0.06);
-      padding: 6px 16px; border-radius: 999px;
-      margin-bottom: 22px;
-    }
-    .badge .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: pulse 2.4s infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.35; } }
-    h1 {
-      font-size: clamp(30px, 7vw, 46px);
-      line-height: 1.4; font-weight: 800; letter-spacing: 1px;
-    }
-    h1 .hl {
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--amber), var(--cyan));
-      background-size: 250% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: shine 7s linear infinite;
-    }
-    @keyframes shine { to { background-position: 250% center; } }
-    .sub { color: var(--muted); margin-top: 16px; font-size: 14px; letter-spacing: 0.5px; }
-    .sub b { color: #c6cfE4; font-weight: 600; }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
-    .tag {
-      font-size: 13px; padding: 7px 15px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line);
-      color: #ccd5e8;
-      transition: transform 0.25s, border-color 0.25s, background 0.25s;
-      cursor: default;
-    }
-    .tag:hover { transform: translateY(-3px); border-color: rgba(103,232,249,0.45); background: rgba(103,232,249,0.08); }
+  /* ---------- 顶部信息条 ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-3);
+    padding-bottom:14px;border-bottom:1px solid var(--line-2);
+  }
+  .topbar .live{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2)}
+  .topbar .live i{
+    width:5px;height:5px;border-radius:50%;background:var(--red);
+    box-shadow:0 0 0 0 rgba(200,64,42,.45);
+    animation:ping 2.8s ease-out infinite;
+  }
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,64,42,.45)}70%,100%{box-shadow:0 0 0 8px rgba(200,64,42,0)}}
 
-    /* ---------- 卡片 ---------- */
-    .card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px 26px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s, box-shadow 0.35s;
-    }
-    .card::before {
-      content: ""; position: absolute; inset: 0;
-      border-radius: 20px; padding: 1px;
-      background: linear-gradient(135deg, rgba(103,232,249,0.35), transparent 40%, transparent 60%, rgba(244,114,182,0.25));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      opacity: 0; transition: opacity 0.35s; pointer-events: none;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
-    .card:hover::before { opacity: 1; }
-    h2 { font-size: 17px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; }
-    h2 .ico {
-      width: 32px; height: 32px; flex: none;
-      display: grid; place-items: center;
-      font-size: 16px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line);
-    }
-    p { color: #bcc6da; font-size: 15px; }
-    p + p { margin-top: 10px; }
-    strong { color: var(--text); }
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:clamp(40px,8vw,84px) 0 clamp(34px,6vw,60px);
+    border-bottom:1px solid var(--line-2);
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+  }
+  .hero .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(38px,9.4vw,78px);
+    line-height:1.06;
+    letter-spacing:.01em;
+  }
+  .hero h1 .em{
+    position:relative;display:inline-block;
+    font-style:normal;
+  }
+  .hero h1 .em::after{
+    content:"";position:absolute;left:-.02em;right:-.02em;bottom:.09em;height:.3em;
+    background:rgba(200,64,42,.15);z-index:-1;
+    transform:scaleX(0);transform-origin:left;
+    animation:mark 1.1s cubic-bezier(.22,1,.36,1) .5s forwards;
+  }
+  @keyframes mark{to{transform:scaleX(1)}}
+  .hero h1 .thin{
+    font-weight:400;color:var(--ink-2);display:block;
+    font-size:.46em;letter-spacing:.06em;margin-top:.5em;line-height:1.5;
+  }
+  .hero .sig{
+    margin-top:30px;display:flex;gap:22px;flex-wrap:wrap;align-items:baseline;
+    font-size:13px;color:var(--ink-2);
+  }
+  .hero .sig b{font-weight:600;color:var(--ink);letter-spacing:.02em}
+  .hero .sig .sep{width:24px;height:1px;background:var(--line-2);display:inline-block;vertical-align:middle}
 
-    /* ---------- 时间线 ---------- */
-    .timeline { margin-top: 4px; position: relative; padding-left: 26px; }
-    .timeline::before {
-      content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px;
-      background: linear-gradient(var(--cyan), var(--violet), var(--pink));
-      border-radius: 2px; opacity: 0.5;
-    }
-    .item { position: relative; padding-bottom: 22px; }
-    .item:last-child { padding-bottom: 0; }
-    .item::before {
-      content: ""; position: absolute; left: -26px; top: 8px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 12px rgba(103, 232, 249, 0.6);
-    }
-    .item:nth-child(2)::before { border-color: var(--violet); box-shadow: 0 0 12px rgba(167,139,250,0.6); }
-    .item:nth-child(3)::before { border-color: var(--pink); box-shadow: 0 0 12px rgba(244,114,182,0.6); }
-    .item .year { font-weight: 700; color: var(--cyan); font-size: 13px; letter-spacing: 1px; }
-    .item:nth-child(2) .year { color: var(--violet); }
-    .item:nth-child(3) .year { color: var(--pink); }
-    .item .desc { font-size: 15px; color: #c6cfe2; }
-    .cursor { display: inline-block; width: 8px; height: 17px; margin-left: 5px; vertical-align: -3px;
-      background: var(--pink); border-radius: 2px; animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+  /* 右侧印章式标签 */
+  .stamp{
+    width:112px;height:112px;flex:none;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    display:grid;place-items:center;text-align:center;
+    font-family:var(--serif);font-size:13px;line-height:1.35;
+    letter-spacing:.18em;
+    color:var(--ink);
+    transform:rotate(-8deg);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(200,64,42,.06), transparent 70%);
+    position:relative;
+  }
+  .stamp::before{
+    content:"";position:absolute;inset:6px;border:1px dashed var(--line-2);border-radius:50%;
+  }
+  .stamp span{display:block;padding:0 6px}
+  .stamp em{font-style:normal;color:var(--red);font-size:11px;letter-spacing:.1em;display:block;margin-top:3px}
 
-    /* ---------- 兴趣卡 ---------- */
-    .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
-    .mini {
-      position: relative; overflow: hidden;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 14px 16px;
-      text-align: center;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-    .mini:hover { transform: translateY(-4px) scale(1.02); }
-    .mini .emoji { font-size: 30px; display: block; margin-bottom: 10px; }
-    .mini strong { display: block; font-size: 14px; margin-bottom: 4px; }
-    .mini span { font-size: 12px; color: var(--muted); line-height: 1.6; display: block; }
-    .mini.c1:hover { border-color: rgba(251,191,36,0.5); }
-    .mini.c2:hover { border-color: rgba(103,232,249,0.5); }
-    .mini.c3:hover { border-color: rgba(167,139,250,0.5); }
+  /* ---------- 目录式标签行 ---------- */
+  .tags{
+    display:flex;flex-wrap:wrap;gap:0;
+    border-bottom:1px solid var(--line-2);
+  }
+  .tag{
+    font-size:12.5px;letter-spacing:.04em;color:var(--ink-2);
+    padding:13px 18px 13px 0;margin-right:18px;
+    position:relative;
+    transition:color .25s;
+  }
+  .tag::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;background:var(--red);
+    transition:width .35s cubic-bezier(.22,1,.36,1);
+  }
+  .tag:hover{color:var(--ink)}
+  .tag:hover::after{width:100%}
+  .tag b{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-right:6px;font-weight:400}
 
-    /* ---------- 引言 ---------- */
-    .quote {
-      margin-top: 16px;
-      border-left: 3px solid;
-      border-image: linear-gradient(var(--amber), var(--pink)) 1;
-      padding: 6px 0 6px 16px;
-      color: #e3d9c6;
-      font-size: 15px;
-    }
+  /* ---------- 章节 ---------- */
+  section{border-bottom:1px solid var(--line);padding:clamp(36px,6vw,64px) 0}
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:26px;
+  }
+  .sec-head .num{
+    font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.12em;
+    padding-top:4px;
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(20px,3.2vw,26px);letter-spacing:.02em;
+  }
+  .sec-head .en{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);margin-left:auto;padding-bottom:4px;
+  }
 
-    /* ---------- 页脚 ---------- */
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 34px; letter-spacing: 0.5px; }
-    footer .egg { font-size: 16px; }
-    footer a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed rgba(103,232,249,0.4); padding-bottom: 1px; }
-    footer a:hover { color: #a5f3fc; }
+  .lead{font-size:clamp(16px,2.4vw,19px);line-height:1.85;color:var(--ink);max-width:60ch}
+  .lead .q{color:var(--red);font-family:var(--serif)}
+  p{font-size:15px;color:var(--ink-2);max-width:64ch}
+  p + p{margin-top:14px}
+  strong{color:var(--ink);font-weight:600}
 
-    @media (max-width: 560px) {
-      .wrap { padding: 36px 14px 30px; }
-      .games { grid-template-columns: 1fr; }
-      .mini { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; }
-      .mini .emoji { margin-bottom: 0; }
-      .card { padding: 22px 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+  /* 两栏正文：左小注，右正文 */
+  .cols{display:grid;grid-template-columns:150px 1fr;gap:clamp(16px,4vw,48px)}
+  .cols .note{
+    font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--ink-3);
+    letter-spacing:.04em;padding-top:4px;
+  }
+  .cols .note b{display:block;color:var(--ink-2);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:10px;margin-bottom:6px}
+
+  /* ---------- 时间线：表格化 ---------- */
+  .timeline{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:120px 1fr;gap:clamp(14px,3vw,32px);
+    padding:22px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+    transition:background .3s;
+  }
+  .row:last-child{border-bottom:0}
+  .row .y{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--red);
+    padding-top:3px;
+  }
+  .row .d{font-size:15.5px;color:var(--ink)}
+  .row .d small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.02em}
+  .row .d .cursor{
+    display:inline-block;width:7px;height:15px;background:var(--ink);
+    vertical-align:-2px;margin-left:5px;
+    animation:blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- 兴趣：三格线框 ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2);border-left:1px solid var(--line-2)}
+  .cell{
+    border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+    padding:clamp(18px,3vw,28px);
+    display:flex;flex-direction:column;gap:10px;
+    min-height:160px;
+    transition:background .35s cubic-bezier(.22,1,.36,1),color .35s;
+    cursor:default;
+  }
+  .cell .idx{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);transition:color .35s}
+  .cell h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.02em;margin-top:auto;transition:color .35s}
+  .cell p{font-size:13px;line-height:1.7;color:var(--ink-2);transition:color .35s;max-width:none}
+  .cell:hover{background:var(--ink);color:var(--paper)}
+  .cell:hover .idx{color:rgba(244,241,234,.5)}
+  .cell:hover h3{color:var(--paper)}
+  .cell:hover p{color:rgba(244,241,234,.72)}
+
+  /* ---------- 引言 ---------- */
+  .quote{
+    font-family:var(--serif);
+    font-size:clamp(20px,3.6vw,30px);
+    line-height:1.65;
+    color:var(--ink);
+    letter-spacing:.02em;
+    padding:clamp(28px,5vw,44px) 0 clamp(28px,5vw,44px) clamp(20px,4vw,36px);
+    border-left:2px solid var(--red);
+    margin-top:8px;
+    max-width:20em;
+    text-wrap:pretty;
+  }
+  .quote .dash{color:var(--red)}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding-top:26px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .25s,border-color .25s}
+  footer a:hover{color:var(--red);border-color:var(--red)}
+
+  /* ---------- 入场 ---------- */
+  .rv{opacity:0;transform:translateY(14px);animation:rv .8s cubic-bezier(.22,1,.36,1) forwards}
+  .rv2{animation-delay:.1s}.rv3{animation-delay:.2s}.rv4{animation-delay:.3s}.rv5{animation-delay:.4s}.rv6{animation-delay:.5s}
+  @keyframes rv{to{opacity:1;transform:none}}
+
+  @media (max-width:720px){
+    .hero{grid-template-columns:1fr;align-items:start;gap:26px}
+    .stamp{width:82px;height:82px;font-size:10.5px;order:2;justify-self:end;transform:rotate(-6deg)}
+    .cols{grid-template-columns:1fr;gap:18px}
+    .cols .note{border-left:2px solid var(--line);padding-left:12px;padding-top:0}
+    .grid3{grid-template-columns:1fr}
+    .cell{min-height:0;gap:6px}
+    .row{grid-template-columns:78px 1fr;padding:18px 0}
+    .topbar{font-size:10px;letter-spacing:.1em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    .hero h1 .em::after{transform:scaleX(1)}
+  }
+</style>
 </head>
 <body>
-  <div class="bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <div id="glow"></div>
+<div class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
 
-  <div class="wrap">
-    <header class="hero reveal d1">
-      <div class="avatar">史</div>
-      <div><span class="badge"><span class="dot"></span>ABOUT ME</span></div>
-      <h1>一个<span class="hl">又菜又爱玩</span>的<br />人类新届见习生</h1>
-      <p class="sub"><b>史珞延</b> · sly-shiluoyan</p>
-      <div class="tags">
-        <span class="tag">🤖 AI 爱好者</span>
-        <span class="tag">🥚 蛋仔派对</span>
-        <span class="tag">🔌 电子信息萌新</span>
-        <span class="tag">🌱 人类见习生</span>
-      </div>
-    </header>
-
-    <section class="card reveal d2">
-      <h2><span class="ico">👋</span>关于我</h2>
-      <p>最能描述我的一句话，大概是：<strong>“一个又菜又爱玩的人类新届见习生”</strong>。</p>
-      <p>特别对 AI 感兴趣。虽然暂时没钱用好电脑、也没充会员，但“又菜又爱玩”嘛，照样玩得很起劲。</p>
-      <p>还特别喜欢玩《蛋仔派对》，嘻嘻嘻。</p>
-    </section>
-
-    <section class="card reveal d3">
-      <h2><span class="ico">🗓️</span>时间线</h2>
-      <div class="timeline">
-        <div class="item">
-          <div class="year">2011</div>
-          <div class="desc">“一个注定不平凡的菜鸡降临了。”</div>
-        </div>
-        <div class="item">
-          <div class="year">现在</div>
-          <div class="desc">人类见习期进行中：对 AI 好奇，对电子信息心动，对蛋仔派对认真。</div>
-        </div>
-        <div class="item">
-          <div class="year">未来</div>
-          <div class="desc">还在加载中<span class="cursor"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card reveal d4">
-      <h2><span class="ico">🎮</span>喜欢的东西</h2>
-      <div class="games">
-        <div class="mini c1"><span class="emoji">🥚</span><div><strong>蛋仔派对</strong><span>快乐就完事了</span></div></div>
-        <div class="mini c2"><span class="emoji">🤖</span><div><strong>AI</strong><span>又菜又爱玩，越玩越上头</span></div></div>
-        <div class="mini c3"><span class="emoji">🔌</span><div><strong>电子信息</strong><span>很感兴趣，也知道很难</span></div></div>
-      </div>
-    </section>
-
-    <section class="card reveal d5">
-      <h2><span class="ico">🌫️</span>关于未来</h2>
-      <p>其实有些迷茫，还不太知道方向。</p>
-      <p>对电子信息之类的事情感兴趣，但也清楚它很难，所以一直没什么主意。</p>
-      <p class="quote">先把“又菜又爱玩”贯彻到底吧——菜没关系，爱玩就有下一步。</p>
-    </section>
-
-    <footer class="reveal d6">
-      <div class="egg">🥚</div>
-      <p style="font-size:12px;color:var(--muted);margin-top:6px">菜没关系，爱玩就有下一步。</p>
-      <p style="font-size:12px;color:var(--muted);margin-top:10px">本站由 GitHub Pages 托管 · <a href="https://github.com/sly-shiluoyan/about-me">源码</a></p>
-    </footer>
+  <div class="topbar">
+    <span class="live"><i></i>人类见习期 · 进行中</span>
+    <span>No.2011 / 档案</span>
   </div>
 
-  <script>
-    // 鼠标跟随光晕（触屏设备自动无效，无副作用）
-    const glow = document.getElementById('glow');
-    let gx = innerWidth / 2, gy = innerHeight * 0.3, tx = gx, ty = gy;
-    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() {
-      gx += (tx - gx) * 0.08;
-      gy += (ty - gy) * 0.08;
-      glow.style.left = gx + 'px';
-      glow.style.top = gy + 'px';
-      requestAnimationFrame(loop);
-    })();
-  </script>
+  <header class="hero rv">
+    <div>
+      <div class="kicker">About — 一个自我介绍</div>
+      <h1>
+        又菜<span class="em">又爱玩</span><span class="thin">一个人类新届见习生的自我介绍</span>
+      </h1>
+      <div class="sig">
+        <b>史珞延</b>
+        <span class="sep"></span>
+        <span>sly-shiluoyan</span>
+        <span class="sep"></span>
+        <span>2011 —</span>
+      </div>
+    </div>
+    <div class="stamp"><span>人类见习生<em>见习中</em></span></div>
+  </header>
+
+  <nav class="tags rv rv2">
+    <span class="tag"><b>01</b>AI 爱好者</span>
+    <span class="tag"><b>02</b>蛋仔派对</span>
+    <span class="tag"><b>03</b>电子信息萌新</span>
+    <span class="tag"><b>04</b>人类见习生</span>
+  </nav>
+
+  <section class="rv rv3">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>关于我</h2>
+      <span class="en">Introduction</span>
+    </div>
+    <div class="cols">
+      <div class="note">
+        <b>一句话</b>
+        最能描述我的，就是标题那一句。
+      </div>
+      <div>
+        <p class="lead">最能描述我的一句话，大概是：<span class="q">“</span><strong>一个又菜又爱玩的人类新届见习生</strong><span class="q">”</span>。</p>
+        <p>特别对 AI 感兴趣。虽然暂时没钱用好电脑、也没充会员，但“又菜又爱玩”嘛，照样玩得很起劲。</p>
+        <p>还特别喜欢玩《蛋仔派对》，嘻嘻嘻。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv rv4">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>时间线</h2>
+      <span class="en">Timeline</span>
+    </div>
+    <div class="timeline">
+      <div class="row">
+        <div class="y">2011</div>
+        <div class="d">“一个注定不平凡的菜鸡降临了。”</div>
+      </div>
+      <div class="row">
+        <div class="y">现在</div>
+        <div class="d">人类见习期进行中<small>对 AI 好奇，对电子信息心动，对蛋仔派对认真。</small></div>
+      </div>
+      <div class="row">
+        <div class="y">未来</div>
+        <div class="d">还在加载中<span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv rv5">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>喜欢的东西</h2>
+      <span class="en">Things I Like</span>
+    </div>
+    <div class="grid3">
+      <div class="cell">
+        <span class="idx">/ 01</span>
+        <h3>蛋仔派对</h3>
+        <p>快乐就完事了。</p>
+      </div>
+      <div class="cell">
+        <span class="idx">/ 02</span>
+        <h3>AI</h3>
+        <p>又菜又爱玩，越玩越上头。</p>
+      </div>
+      <div class="cell">
+        <span class="idx">/ 03</span>
+        <h3>电子信息</h3>
+        <p>很感兴趣，也知道很难。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv rv6">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>关于未来</h2>
+      <span class="en">Onward</span>
+    </div>
+    <div class="cols">
+      <div class="note">
+        <b>状态</b>
+        迷茫<br />但还没停。
+      </div>
+      <div>
+        <p>其实有些迷茫，还不太知道方向。</p>
+        <p>对电子信息之类的事情感兴趣，但也清楚它很难，所以一直没什么主意。</p>
+        <div class="quote">先把“又菜又爱玩”贯彻到底吧<span class="dash">——</span>菜没关系，爱玩就有下一步。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>史珞延 · sly-shiluoyan</span>
+    <span>GitHub Pages · <a href="https://github.com/sly-shiluoyan/about-me">源码</a></span>
+  </footer>
+</div>
 </body>
 </html>
