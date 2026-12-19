@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>史珞延 · 又菜又爱玩</title>
+  <meta name="description" content="一个又菜又爱玩的人类新届见习生，对 AI 和电子信息感兴趣，喜欢蛋仔派对。" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255, 255, 255, 0.055);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #e8edf7;
+      --muted: #93a0b8;
+      --accent: #6ee7ff;
+      --accent2: #ffd166;
+      --pink: #ff8fab;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(110, 231, 255, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(255, 143, 171, 0.13), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(255, 209, 102, 0.1), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 32px 18px 64px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+    }
+    .hero { text-align: center; padding: 44px 26px 38px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--accent);
+      border: 1px solid rgba(110, 231, 255, 0.35);
+      background: rgba(110, 231, 255, 0.08);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(26px, 6vw, 38px);
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    h1 .hl {
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub { color: var(--muted); margin-top: 14px; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 24px; }
+    .tag {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      color: #cdd6e6;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    p { color: #c3ccdc; font-size: 15px; }
+    p + p { margin-top: 12px; }
+    .muted { color: var(--muted); }
+    .quote {
+      border-left: 3px solid var(--accent2);
+      padding: 4px 0 4px 14px;
+      color: #d7dfec;
+      font-style: italic;
+    }
+    .timeline { margin-top: 6px; border-left: 2px dashed rgba(255, 255, 255, 0.16); padding-left: 20px; }
+    .item { position: relative; padding-bottom: 18px; }
+    .item:last-child { padding-bottom: 0; }
+    .item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(110, 231, 255, 0.14);
+    }
+    .item .year { font-weight: 700; color: var(--accent2); font-size: 14px; }
+    .item .desc { font-size: 15px; color: #cdd6e6; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+    .mini {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      color: #cdd6e6;
+    }
+    .mini strong { display: block; color: var(--text); margin-bottom: 2px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      body { padding: 20px 12px 48px; }
+      .card { padding: 24px 18px; border-radius: 18px; }
+      .hero { padding: 34px 18px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card hero">
+      <span class="badge">ABOUT ME</span>
+      <h1>一个<span class="hl">又菜又爱玩</span>的<br />人类新届见习生</h1>
+      <p class="sub">史珞延 · sly-shiluoyan</p>
+      <div class="tags">
+        <span class="tag">🤖 AI 爱好者</span>
+        <span class="tag">🥚 蛋仔派对</span>
+        <span class="tag">🔌 电子信息萌新</span>
+        <span class="tag">🌱 人类见习生</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>👋 关于我</h2>
+      <p>最能描述我的一句话，大概是：<strong>“一个又菜又爱玩的人类新届见习生”</strong>。</p>
+      <p>特别对 AI 感兴趣。虽然暂时没钱用好电脑、也没充会员，但“又菜又爱玩”嘛，照样玩得很起劲。</p>
+      <p>还特别喜欢玩《蛋仔派对》，嘻嘻嘻。</p>
+    </section>
+
+    <section class="card">
+      <h2>🗓️ 时间线</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="year">2011</div>
+          <div class="desc">“一个注定不平凡的菜鸡降临了。”</div>
+        </div>
+        <div class="item">
+          <div class="year">现在</div>
+          <div class="desc">人类见习期进行中：对 AI 好奇，对电子信息心动，对蛋仔派对认真。</div>
+        </div>
+        <div class="item">
+          <div class="year">未来</div>
+          <div class="desc">还在加载中……</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🎮 喜欢的东西</h2>
+      <div class="games">
+        <div class="mini"><strong>蛋仔派对</strong>快乐就完事了</div>
+        <div class="mini"><strong>AI</strong>又菜又爱玩，越玩越上头</div>
+        <div class="mini"><strong>电子信息</strong>很感兴趣，也知道很难</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🌫️ 关于未来</h2>
+      <p>其实有些迷茫，还不太知道方向。</p>
+      <p>对电子信息之类的事情感兴趣，但也清楚它很难，所以一直没什么主意。</p>
+      <p class="quote">先把“又菜又爱玩”贯彻到底吧——菜没关系，爱玩就有下一步。</p>
+    </section>
+
+    <footer>
+      本站由 GitHub Pages 托管 · <a href="https://github.com/sly-shiluoyan/about-me">源码</a>
+    </footer>
+  </div>
+</body>
+</html>
